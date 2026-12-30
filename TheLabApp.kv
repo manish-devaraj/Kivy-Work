@@ -1,0 +1,200 @@
+GridLayoutExample:
+
+<imageExampel@GridLayout>:  
+    cols:3
+    spacing: "10dp"
+    Image:
+        source:"img/c1.jpg"
+    Image:
+        source:"img/c1.jpg"
+        allow_streatch: True
+        keep_ratio:False
+    Image:
+        source:"img/c1.jpg"        
+        
+    
+
+<WidgetExample>:
+    cols: 3
+    
+       
+    ToggleButton:
+        text: "OFF"
+        on_state: root.on_click_toggle(self)
+    Button:
+        text: "click here"
+        on_press: root.on_click()
+        disabled : not root.count_enable
+
+    Label:
+        text: root.my_text    
+    Switch:
+        id: my_switch
+        on_active: root.on_click_switch(self)
+    Slider:
+        id: my_slider
+        min: 0
+        max: 100
+        value:100
+        #on_value:root.on_slider(self)
+        orientation: "vertical"  
+        disabled: not my_switch.active
+    BoxLayout: 
+        orientation:"vertical"   
+        Label:
+            text: str(int(my_slider.value))
+        ProgressBar:
+            max: 100
+            value: my_slider.value
+    TextInput:
+        id: my_text_input
+        text: "fool"
+        multiline: False
+        on_text_validate: root.on_text_validate(self)
+    Label:
+        text: root.text_input_str  
+        
+<PageLayoutExample@PageLayout>:
+    Main:
+    BoxLayoutExample:
+    AnchorLayoutExample:
+    GridLayoutExample:
+    StackLayoutExample:
+    ScrollViewExample:
+  
+
+
+
+
+
+
+
+<ScrollViewExample@ScrollView>:
+    StackLayoutExample:
+        size_hint: 1, None
+        height: self.minimum_height
+
+
+
+
+
+
+
+<StackLayoutExample>:
+    #orientation: rl or lr - bt or tb
+    orientation: "lr-tb"
+    spacing: "10dp"
+    #Button:
+      #  text: "A"
+     #   size_hint: .2 , .2
+    #Button:
+      #  text: "B"
+     #   size_hint: .2 , .2
+    #Button:
+        #text: "C"
+        #size_hint: .2 , .2
+
+
+
+
+
+
+
+
+
+
+<GridLayoutExample@GridLayout>
+
+    cols: 3
+    
+    Button:
+        text: "A"
+        size_hint: None, .5
+        widh: "60dp"
+    BoxLayoutExample:
+    Button:
+        text: "C"
+    Button:
+        text: "D"
+        size_hint: None, .5
+        widh: "60dp"
+    Button:
+        text: "E"
+    Button:
+        text: "F"                
+                
+
+
+
+
+
+
+
+
+
+<AnchorLayoutExample>:
+    #right,left,center
+    anchor_x: "center" 
+    #top,bottom,center
+    anchor_y: "top"
+
+    
+    BoxLayout:
+        size_hint: .2, .2
+        Button:
+            text: "A"
+            
+        Button:
+            text: "B"  
+        
+
+    
+
+
+
+
+
+
+
+<BoxLayoutExample>:
+    
+    Button:
+        text: "A"
+        #size_hint: None, None
+        #size: "40dp", "40dp"
+        #pos_hint: x: center_x, x, right
+        #pos_hint: y: center_y, y, top
+        #pos_hint: { "x": .1 }
+    
+    BoxLayout:
+        orientation: "vertical"
+        spacing: "10dp"
+        Button:
+            text: "b1"
+        Button:
+            text: "b2"
+        Button:
+            text: "b3"
+        Button:
+            text: "b4"
+
+    Button:
+        text: "C"                    
+
+
+<Main>:
+   
+
+    Button:
+        text: "hello1"
+        
+        size: "100dp", "100dp"
+        pos: "100dp", "100dp"
+        background_color: 0, 0, 1, 1
+
+    Label:
+        text: "hello2"
+        
+        size: "100dp", "100dp"
+        pos: "200dp", "300dp"
+        color: 1, 0, 0, 1
